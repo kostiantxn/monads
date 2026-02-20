@@ -142,3 +142,18 @@ public class IdentityMonadMethodBuilder<T>
         }
     }
 }
+
+public static class IdentityMonadExtensions
+{
+    extension<T, U>(Identity<T>)
+    {
+        public static Identity<U> operator >> (Identity<T> container, Func<T, U> map) =>
+            container.Bind(x => Identity<U>.Return(map(x)));
+
+        public static Identity<U> operator >> (Identity<T> container, Identity<U> other) =>
+            container.Bind(_ => other);
+
+        public static Identity<U> operator >> (Identity<T> container, Func<T, Identity<U>> map) =>
+            container.Bind(map);
+    }
+}

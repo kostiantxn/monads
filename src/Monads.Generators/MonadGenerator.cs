@@ -80,7 +80,13 @@ public class MonadGenerator : IIncrementalGenerator
                 #nullable disable
 
                 """)
-            .AppendContainingType(type.ContainingType, contents.ToString());
+            .AppendContainingType(type.ContainingType, contents.ToString())
+            .AppendLine();
+
+        if (type.ContainingType is null)
+            source
+                .AppendLine()
+                .AppendLine(MonadExtensions(type));
 
         cx.AddSource(type.Name, source.ToString());
     }
@@ -225,6 +231,28 @@ public class MonadGenerator : IIncrementalGenerator
                             Func = x => (TStateMachine) @delegate(x);
                         }
                     }
+                }
+            }
+            """;
+    }
+
+    private static string MonadExtensions(INamedTypeSymbol type)
+    {
+        return
+            // lang=c#
+            $$"""
+            public static class {{type.Name}}MonadExtensions
+            {
+                extension<T, U>({{type.Name}}<T>)
+                {
+                    public static {{type.Name}}<U> operator >> ({{type.Name}}<T> container, Func<T, U> map) =>
+                        container.Bind(x => {{type.Name}}<U>.Return(map(x)));
+
+                    public static {{type.Name}}<U> operator >> ({{type.Name}}<T> container, {{type.Name}}<U> other) =>
+                        container.Bind(_ => other);
+
+                    public static {{type.Name}}<U> operator >> ({{type.Name}}<T> container, Func<T, {{type.Name}}<U>> map) =>
+                        container.Bind(map);
                 }
             }
             """;

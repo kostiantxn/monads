@@ -1,4 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
+using Monads.Examples;
 using Unit = System.ValueTuple;
 
 Console.WriteLine(Maybe());
@@ -10,7 +11,7 @@ Console.WriteLine(Result("5", "2"));
 Console.WriteLine();
 Console.WriteLine(List(3));
 Console.WriteLine();
-Console.WriteLine(Reader().Run(new Configuration { Value = "1984" }));
+Console.WriteLine(Reader().Run(new() { Value = "1984" }));
 Console.WriteLine();
 Console.WriteLine(Writer());
 Console.WriteLine();
@@ -19,6 +20,10 @@ Console.WriteLine(State().Run(7));
 Console.WriteLine();
 
 _ = Main().Run();
+
+Console.WriteLine();
+
+Operators.Examples();
 
 async Monads.Maybe<int> Maybe()
 {
