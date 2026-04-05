@@ -15,8 +15,10 @@ internal static class Runner
 
     public static GeneratorDriver Run(string source, IIncrementalGenerator[] generators, Assembly[]? assemblies = null)
     {
-        var references = (assemblies ?? [])
-            .Append(typeof(object).Assembly)
+        var references = AppDomain.CurrentDomain.GetAssemblies()
+            .Where(x => !x.IsDynamic && !string.IsNullOrWhiteSpace(x.Location))
+            .Concat(assemblies ?? [])
+            .Concat(generators.Select(x => x.GetType().Assembly))
             .Select(x => x.Location)
             .Distinct()
             .Select(x => MetadataReference.CreateFromFile(x));

@@ -11,6 +11,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\Monads.Common\Monads.Common.csproj" />
       <ProjectReference Include="..\Monads\Monads.csproj" />
       <ProjectReference Include="..\Monads.Generators\Monads.Generators.csproj"
                         OutputItemType="Analyzer" 

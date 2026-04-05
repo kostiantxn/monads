@@ -19,9 +19,6 @@ public static class Operators
             Result.Try(() => T.Parse(input, null));
 
         static Func<double, Result<double>> Divide(double by) =>
-            value =>
-                by != 0
-                    ? Result.Ok(value / by) 
-                    : Result.Error<double>(new DivideByZeroException());
+            value => Result.Try(() => value / by);
     }
 }

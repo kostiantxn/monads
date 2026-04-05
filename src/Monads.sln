@@ -8,6 +8,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monads.Generators", "Monads
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monads.Tests", "Monads.Tests\Monads.Tests.csproj", "{04F4B3AE-5A55-4E95-889B-519EA2E6EFEF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monads.Experimental", "Monads.Experimental\Monads.Experimental.csproj", "{070C6BFC-AE0A-4FAD-8377-0E03B2DF04D4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monads.Common", "Monads.Common\Monads.Common.csproj", "{E39C0DE3-34A8-421A-B4CB-B39B0B498216}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +34,13 @@ Global
 		{04F4B3AE-5A55-4E95-889B-519EA2E6EFEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{04F4B3AE-5A55-4E95-889B-519EA2E6EFEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{04F4B3AE-5A55-4E95-889B-519EA2E6EFEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{070C6BFC-AE0A-4FAD-8377-0E03B2DF04D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{070C6BFC-AE0A-4FAD-8377-0E03B2DF04D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{070C6BFC-AE0A-4FAD-8377-0E03B2DF04D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{070C6BFC-AE0A-4FAD-8377-0E03B2DF04D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E39C0DE3-34A8-421A-B4CB-B39B0B498216}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E39C0DE3-34A8-421A-B4CB-B39B0B498216}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E39C0DE3-34A8-421A-B4CB-B39B0B498216}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E39C0DE3-34A8-421A-B4CB-B39B0B498216}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

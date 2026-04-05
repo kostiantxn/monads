@@ -36,7 +36,7 @@ public readonly partial record struct Result<T>
     public static Result<T> Ok(T value) =>
         new(value);
 
-    /// <inheritdoc cref="Result{T}(Exception)"/>
+    /// <inheritdoc cref="Result{T}(System.Exception)"/>
     /// <returns>The constructed <see cref="Result{T}"/>.</returns>
     public static Result<T> Error(Exception error) =>
         new(error);
