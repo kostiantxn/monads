@@ -42,6 +42,20 @@ public class MonadGeneratorTests
             }
             """);
 
+    [Fact]
+    public Task Generates_WhenTypeIsMonad_AndHasContainingNamespace() =>
+        Verify(
+            // lang=C#
+            """
+            using Monads;
+            
+            namespace Monads.Common;
+            
+            public partial class Identity<T> : IMonad<T>
+            {
+            }
+            """);
+
     private static Task Verify(string source) =>
         Runner.Verify<MonadGenerator>(
             source,

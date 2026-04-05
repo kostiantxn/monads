@@ -64,7 +64,7 @@ public class MonadGenerator : IIncrementalGenerator
             source.AppendLine(
                 // lang=C#
                 $$"""
-                namespace {{type.ContainingNamespace.Name}};
+                namespace {{type.ContainingNamespace.ToDisplayString()}};
 
                 """);
         }

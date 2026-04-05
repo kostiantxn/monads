@@ -9,10 +9,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Monads.Generators\Monads.Generators.csproj"
-                        OutputItemType="Analyzer" 
-                        ReferenceOutputAssembly="false" />
-      <ProjectReference Include="..\Monads\Monads.csproj" />
+        <ProjectReference Include="..\Monads\Monads.csproj" />
+
+        <ProjectReference Include="..\Monads.Generators\Monads.Generators.csproj"
+                          OutputItemType="Analyzer" 
+                          ReferenceOutputAssembly="false" />
     </ItemGroup>
 
 </Project>
