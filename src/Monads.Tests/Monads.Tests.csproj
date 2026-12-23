@@ -19,6 +19,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Monads.Generators\Monads.Generators.csproj" />
+      <ProjectReference Include="..\Monads.Common\Monads.Common.csproj" />
       <ProjectReference Include="..\Monads\Monads.csproj" />
     </ItemGroup>
 
